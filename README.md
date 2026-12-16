@@ -1,7 +1,8 @@
-# Cybersecurity Roadmap a curated path into security roles
+# Cybersecurity Roadmap — a curated path into security roles
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Links: hand-checked](https://img.shields.io/badge/links-hand--checked-brightgreen.svg)](#link-health)
+[![Docs CI](https://github.com/virtualtradrs/cybersecurity-roadmap/actions/workflows/docs.yml/badge.svg)](https://github.com/virtualtradrs/cybersecurity-roadmap/actions/workflows/docs.yml)
 
 A curated, step-by-step cybersecurity roadmap: **what to learn in order, and the best free or low-cost
 resource for each step**, built for people entering security work — SOC analyst, security engineer,
@@ -33,6 +34,7 @@ prerequisites stated, because a certificate is evidence you studied, not a subst
 - [Stage 8 — Roles, careers and certifications](#stage-8--roles-careers-and-certifications)
 - [Companion pages](#companion-pages)
 - [Link health](#link-health)
+- [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 
 ## How to use this roadmap
@@ -318,7 +320,7 @@ next analyst can fix it.
   free source for "what an incident actually looks like in the logs".
 - <https://www.elastic.co/guide/en/security/current/index.html> — Elastic Security docs: SIEM detection
   rules, timelines and case management in an open-source stack you can run locally.
-- <https://docs.splunk.com/Documentation/Splunk> — Splunk's documentation; Splunk is the tool whose
+- <https://help.splunk.com/> — Splunk's documentation; Splunk is the tool whose
   syntax appears in a large share of job adverts, and the free tier is enough to learn the search
   language.
 - <https://sigmahq.io/> — Sigma: the vendor-neutral format for detection rules. Writing one rule in
@@ -510,7 +512,7 @@ what tasks actually belong to which work role, and
   hiring is slow and often automated. No one can promise you a job, a timeline or a salary — anyone who
   does is selling something.
 - **Use the free community.** <https://isc.sans.edu/> for daily threat notes,
-  <https://www.bleepingcomputer.com/> and <https://krebsonsecurity.com/> for industry reporting,
+  <https://www.bleepingcomputer.com/news/security/> and <https://krebsonsecurity.com/> for industry reporting,
   <https://www.first.org/> for the incident-response community, and the platforms in Stage 5 for
   practical groups and challenges.
 
@@ -544,7 +546,7 @@ any) is blocking you — with the vendor's current price written next to it. The
 ## Link health
 
 Every external link in this repository was checked with `curl` (following redirects, with a browser
-user-agent) before publishing, on **2026-10-16**. Links that returned a hard failure were removed or
+user-agent) before publishing, and re-checked on **2026-12-16**. Links that returned a hard failure were removed or
 replaced rather than shipped, and a few sources that answer automated checks with a bot challenge were
 replaced by an equivalent page that answers `200`, rather than shipped unverified. One host
 (`docs.zeek.org`) answers repeated automated requests with `429 Too Many Requests`; its material is
@@ -569,6 +571,23 @@ returns `200`. The PortSwigger entries above were therefore confirmed with a `GE
 server behaviour, not a dead link; if you re-run the check, verify those URLs with `curl -sL` (no `-I`)
 before reporting them broken.
 
+`www.gnu.org` publishes only an IPv6 address, so a machine without IPv6 reports it as unreachable. The
+Bash manual entry is a working link; it is the network that cannot reach it.
+
+## Troubleshooting
+
+**A link returns `403`, `429` or `503` instead of loading.** That is the host refusing an automated
+check, not a dead link — open the URL in a browser before reporting it. The same applies to a `000`
+result, which usually means the connection never completed.
+
+**A lab or platform link asks you to sign up, or has changed its free tier.** The entry says what a
+resource costs when it costs anything. If the terms have changed since the check date above, open a PR
+that corrects the entry rather than following a price you were not expecting.
+
+**You are working through the stages and cannot pass a "Done when" test.** Do not move on: the test is
+the point of the stage, and the next one assumes it. Re-read that stage's resources, then open an issue
+describing exactly where you are stuck and what you have already tried.
+
 ## Contributing
 
 Corrections, better free resources and new verified links are welcome — and fixing a dead link is the
@@ -579,3 +598,7 @@ any offensive material only in the context of authorized testing).
 ## License
 
 Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Virtual Traders.
+
+---
+
+*If this roadmap saved you some time, a star helps other people find it — that is all we ask.*
